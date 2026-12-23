@@ -9,5 +9,24 @@ form[data-form="account"] label{flex:1 1 200px}form[data-form="account"] label>i
 </style>
 <header><h1>Веб-практика</h1><nav aria-label="Приложения"></nav></header>
 <main><output id="message" aria-live="polite"></output><div id="view"></div></main>
+<script>
+function localizeValidation(event) {
+  const field = event.target;
+  if (!field.validity || !field.setCustomValidity) return;
+  field.setCustomValidity('');
+  const v = field.validity;
+  if (v.valueMissing) field.setCustomValidity('Заполните это поле.');
+  else if (v.typeMismatch) field.setCustomValidity('Введите значение в правильном формате.');
+  else if (v.patternMismatch) field.setCustomValidity('Проверьте формат введённого значения.');
+  else if (v.tooShort) field.setCustomValidity('Введите не менее ' + field.minLength + ' символов.');
+  else if (v.tooLong) field.setCustomValidity('Введите не более ' + field.maxLength + ' символов.');
+  else if (v.rangeUnderflow) field.setCustomValidity('Введите значение не меньше ' + field.min + '.');
+  else if (v.rangeOverflow) field.setCustomValidity('Введите значение не больше ' + field.max + '.');
+  else if (v.stepMismatch || v.badInput) field.setCustomValidity('Введите допустимое значение.');
+}
+document.addEventListener('invalid', localizeValidation, true);
+document.addEventListener('input', localizeValidation, true);
+document.addEventListener('change', localizeValidation, true);
+</script>
 <script src="app.js"></script>
 </html>
