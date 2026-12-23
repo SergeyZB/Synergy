@@ -7,7 +7,7 @@ const src=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
 let passed=0;
 function check(name,condition){assert.ok(condition,name);console.log('PASS',name);passed++;}
 const events={}, winEvents={}, data=new Map(), elements={view:{innerHTML:''},message:{textContent:''},nav:{innerHTML:''}};
-const doc={body:{dataset:{}},querySelector(sel){return elements[sel.replace(/^#/,'')]||{scrollIntoView(){}}},getElementById(){return null},addEventListener(e,fn){events[e]=fn},querySelectorAll(){return []}};
+const doc={body:{dataset:{}},querySelector(sel){return elements[sel.replace(/^#/,'')]||{scrollIntoView(){}}},getElementById(){return null},addEventListener(e,fn){const previous=events[e];events[e]=previous?event=>{previous(event);return fn(event)}:fn},querySelectorAll(){return []}};
 const store={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)};
 const c=vm.createContext({document:doc,window:{addEventListener:(e,fn)=>winEvents[e]=fn},localStorage:store,location:{hash:''},crypto:webcrypto,TextEncoder,Uint8Array,Intl,Date,console,FormData:class{constructor(f){this.f=f.data}get(k){return this.f[k]??null}has(k){return k in this.f}},setInterval(){},navigator:{}});
 vm.runInContext(src,c);
