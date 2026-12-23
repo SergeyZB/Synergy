@@ -264,3 +264,16 @@ document.addEventListener('submit',async e=>{
 render();
 openApp();
 setInterval(()=>{if(page==='shop') document.querySelectorAll('[data-order-end]').forEach(el=>{el.textContent=status({end:Number(el.dataset.orderEnd)||null});});},60000);
+
+/* Russian validation for dynamically rendered forms, on every entry page. */
+function russianValidation(e) {
+  const f=e.target;
+  if (!f.validity || !f.setCustomValidity) return;
+  f.setCustomValidity('');
+  const v=f.validity;
+  const msg=v.valueMissing?'Заполните это поле.':v.tooShort?'Введите не менее '+f.minLength+' символов.':v.tooLong?'Введите не более '+f.maxLength+' символов.':v.rangeUnderflow?'Минимальное значение: '+f.min+'.':v.rangeOverflow?'Максимальное значение: '+f.max+'.':!v.valid?'Введите корректное значение.':'';
+  f.setCustomValidity(msg);
+}
+document.addEventListener('invalid',russianValidation,true);
+document.addEventListener('input',russianValidation,true);
+document.addEventListener('change',russianValidation,true);
